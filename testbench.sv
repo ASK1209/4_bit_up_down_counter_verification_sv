@@ -1,5 +1,3 @@
-// Code your testbench here
-// or browse Examples
 module tb;
 
     logic clk;
@@ -75,6 +73,32 @@ module tb;
     // ----------------------------
     // Assertions
     // ----------------------------
+	property up_check;
+ 		@(posedge clk)
+ 		disable iff (rst)
+ 		(enable && up_down)
+ 		|-> ##1 (count == (($past(count) + 1) % 16));
+	endproperty
+
+	assert property (up_check);
+    property down_check;
+ 		@(posedge clk)
+ 		disable iff (rst)
+ 		(enable && !up_down)
+ 		|-> ##1 (count == (($past(count) - 1) % 16));
+	endproperty
+
+	assert property (down_check);
+    property hold_check;
+ 		@(posedge clk)
+ 		disable iff (rst)
+ 		(!enable)
+ 		|-> ##1 (count == $past(count));
+	endproperty
+
+	assert property (hold_check);
+
+
 
     /*property hold_check;
         @(posedge clk)
@@ -82,13 +106,13 @@ module tb;
         (!enable) |-> (count == $past(count));
     endproperty
     assert property (hold_check);*/
-    property hold_check;
+    /*property hold_check;
     @(posedge clk)
     disable iff (rst)
     (!enable && !$isunknown($past(count))) 
     |-> (count == $past(count));
 endproperty
-assert property (hold_check);
+assert property (hold_check);*/
 
 
 
