@@ -94,4 +94,8 @@ This project demonstrates important **Design Verification concepts**:
 - Reference Model Based Checking
 - Waveform Debugging
 
+## 👩‍💻 Author
 
+**Ahalya Sivakumar**  
+Design Verification Engineer  
+SystemVerilog | SVA | Functional Coverage | UVM (Learning)
